@@ -1,0 +1,56 @@
+Network Traffic Summary – DNS, TCP, HTTP
+1. DNS (Domain Name System)
+
+Total Packets: 370
+Key Stats:
+
+    Queries: 185 (50%)
+
+    Responses: 185 (50%)
+
+    All responses returned No Error
+
+    Query Types:
+
+        AAAA (IPv6): 134 (36.22%)
+
+        HTTPS service records: 121 (32.70%)
+
+        A (IPv4): 115 (31.08%)
+        Observations:
+
+    Equal split between queries and responses — no unresolved queries.
+
+    Significant use of IPv6 and HTTPS service lookups, indicating modern, secure browsing.
+
+    Some queries targeted deeper subdomains (likely CDNs or analytics).
+
+2. TCP (Transmission Control Protocol)
+
+Total Packets: 1,459 (based on capture analysis)
+Key Stats:
+
+    Multiple TCP streams over port 443 (HTTPS) and port 80 (HTTP if any).
+
+    Flags observed: SYN, ACK, PSH, FIN — indicating complete connection lifecycles.
+
+    Some retransmissions, suggesting mild packet loss or network delay.
+    Observations:
+
+    TCP was primarily used for encrypted HTTPS traffic.
+
+    Connection patterns indicate web browsing with persistent connections.
+
+3. HTTP (Hypertext Transfer Protocol)
+
+Total Packets: ~32 (from identified HTTP-related traffic)
+Key Stats:
+
+    Most HTTP requests were encrypted (via TLS), so plain-text HTTP was minimal or absent.
+
+    Detected HTTP request/response patterns in TCP streams (likely over port 80 for test or update checks).
+    Observations:
+
+    Majority of web traffic occurred over HTTPS, making payload inspection impossible without decryption keys.
+
+    HTTP activity might include local network requests, API calls, or update checks.
